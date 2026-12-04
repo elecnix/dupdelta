@@ -27,6 +27,8 @@ plausible. A rule that cannot be evaluated should say so, not silently pass.
    the code tends to assert what the code does rather than what it should do.
 4. **`cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, then
    `scripts/coverage.sh`.** All four, before every commit.
+5. **A matcher names every form of the construct it reads, and a test covers each form.** The one in front of you is not the only one: a parser that reads two dialects, a normalizer that meets both CRLF and LF, a path and its symlink.
+6. **The caller's guarantee lives in the type, or in a check at the boundary that receives the input.** A function that takes argv takes a list of tokens; a function that prices a month of usage carries the unit in its type.
 
 ## The timing gate
 
